@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:test_elearning/app/screens/process/process_screen.dart';
 import '../controllers/main_controller.dart';
 import '../controllers/user_controller.dart';
 import '../controllers/theme_controller.dart';
+import '../controllers/process_controller.dart';
 import 'home_screen.dart';
 import 'course_screen.dart';
 import 'profile_screen.dart';
@@ -18,12 +20,14 @@ class MainScreen extends StatelessWidget {
     HomeScreen(),
     CourseScreen(),
     ProfileScreen(),
+    ProcessScreen(),
   ];
 
   final List<String> titles = [
     "Trang chủ",
-    "Khóa học",
+    "Tiến trình",
     "Thông tin cá nhân",
+    "Process",
   ];
 
   final Color primaryGreen = const Color(0xFF4CAF50);
@@ -94,6 +98,11 @@ class MainScreen extends StatelessWidget {
                   icon: Icons.person,
                   label: "Profile",
                   isSelected: mainController.currentIndex.value == 2,
+                ),
+                _buildAnimatedItem(
+                  icon: Icons.bar_chart,
+                  label: "Process",
+                  isSelected: mainController.currentIndex.value == 3,
                 ),
               ],
             ),
